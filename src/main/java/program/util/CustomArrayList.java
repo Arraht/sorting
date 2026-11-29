@@ -131,13 +131,54 @@ public class CustomArrayList<E> extends AbstractList<E> {
         }
     }
 //Метод подсчета
-public int countOccurrencesParallel(E element, int threadCount) {
-    if (threadCount <= 0) {
-        throw new IllegalArgumentException("Количество потоков должно быть больше 0");
+ //Однопоточный подсчёт количества вхождений элемента.
+ 
+public int countOccurrences(E element) {
+    long startTime = System.nanoTime();
+
+    int count = 0;
+
+    for (int i = 0; i < size; i++) {
+        if (Objects.equals(elementData[i], element)) {
+            count++;
+        }
     }
 
+    long endTime = System.nanoTime();
+    long executionTime = endTime - startTime;
+
+    System.out.println("Однопоточный подсчёт:");
+    System.out.println("Количество вхождений элемента "
+            + element + ": " + count);
+    System.out.println("Время выполнения: "
+            + executionTime + " нс ("
+            + executionTime / 1_000_000.0 + " мс)");
+
+    return count;
+}
+
+
+ //Многопоточный подсчёт количества вхождений элемента.
+ 
+public int countOccurrencesParallel(E element, int threadCount) {
+    if (threadCount <= 0) {
+        throw new IllegalArgumentException(
+                "Количество потоков должно быть больше 0"
+        );
+    }
+
+    long startTime = System.nanoTime();
+
     if (size == 0) {
-        System.out.println("Количество вхождений: 0");
+        long executionTime = System.nanoTime() - startTime;
+
+        System.out.println("Многопоточный подсчёт:");
+        System.out.println("Количество вхождений элемента "
+                + element + ": 0");
+        System.out.println("Время выполнения: "
+                + executionTime + " нс ("
+                + executionTime / 1_000_000.0 + " мс)");
+
         return 0;
     }
 
@@ -167,13 +208,20 @@ public int countOccurrencesParallel(E element, int threadCount) {
         threads[i].start();
     }
 
-    for (Thread thread : threads) {
-        try {
+    try {
+        for (Thread thread : threads) {
             thread.join();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new RuntimeException("Поток был прерван", e);
         }
+    } catch (InterruptedException e) {
+        for (Thread thread : threads) {
+            thread.interrupt();
+        }
+
+        Thread.currentThread().interrupt();
+
+        throw new RuntimeException(
+                "Многопоточный подсчёт был прерван", e
+        );
     }
 
     int totalCount = 0;
@@ -182,10 +230,20 @@ public int countOccurrencesParallel(E element, int threadCount) {
         totalCount += result;
     }
 
-    System.out.println("Количество вхождений элемента " + element + ": " + totalCount);
+    long endTime = System.nanoTime();
+    long executionTime = endTime - startTime;
+
+    System.out.println("Многопоточный подсчёт:");
+    System.out.println("Количество вхождений элемента "
+            + element + ": " + totalCount);
+    System.out.println("Количество потоков: " + actualThreads);
+    System.out.println("Время выполнения: "
+            + executionTime + " нс ("
+            + executionTime / 1_000_000.0 + " мс)");
 
     return totalCount;
 }
+
 
     @Override
     public String toString() {

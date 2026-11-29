@@ -15,7 +15,7 @@ public class CountAction implements Action {
     public String execute(String[] args, AppContext context) {
 
         if (args.length == 0) {
-            return "Использование: count <brand> <количество_потоков>";
+            return "Использование: count <Марка машины> <количество_потоков>";
         }
 
         if (args.length < 2) {
@@ -41,20 +41,36 @@ public class CountAction implements Action {
 
         CustomArrayList<String> brands = new CustomArrayList<>();
 
-        for (CarDto car : cars) {
+         for (CarDto car : cars) {
             brands.add(car.getBrand());
         }
 
-        int result = brands.countOccurrencesParallel(
-                brand,
-                threadCount
-        );
+        // Однопоточный подсчет
+        int singleResult = brands.countOccurrences(brand);
+        System.out.println();
 
-        return "Подсчёт завершён. Результат: " + result;
+        // Многопоточный подсчёт
+        int parallelResult =
+                brands.countOccurrencesParallel(brand, threadCount);
+
+        // Сравнение результатов
+        System.out.println("\n========== ИТОГ ==========");
+
+        if (singleResult == parallelResult) {
+            System.out.println(
+                    "Результаты совпадают: " + singleResult
+            );
+        } else {
+            System.out.println(
+                    "ОШИБКА: результаты различаются!"
+            );
+        }
+
+        return "Сравнение завершено.";
     }
 
     @Override
     public String getDescription() {
-        return "count <brand> <threads> - подсчёт автомобилей указанной марки в нескольких потоках";
+        return "count <Марка машины> <количество потоков> - подсчёт автомобилей указанной марки в нескольких потоках";
     }
 }
