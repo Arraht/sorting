@@ -8,6 +8,7 @@ import program.util.CustomArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -85,5 +86,27 @@ class SortingTest {
         // Несуществующее поле
         assertThrows(IllegalArgumentException.class,
                 () -> CarComparatorBuilder.build(List.of("color")));
+    }
+
+    @Test
+    void testSortHandlesNullEmptyAndSingleElement() {
+        Comparator<CarDto> comparator = CarComparatorBuilder.build(List.of("brand"));
+        List<SortStrategy<CarDto>> strategies = List.of(
+                new BubbleSort<>(),
+                new SelectionSort<>(),
+                new InsertionSort<>()
+        );
+
+        for (SortStrategy<CarDto> strategy : strategies) {
+            assertDoesNotThrow(() -> strategy.sort(null, comparator));
+
+            List<CarDto> empty = new CustomArrayList<>();
+            assertDoesNotThrow(() -> strategy.sort(empty, comparator));
+
+            List<CarDto> single = new CustomArrayList<>();
+            single.add(new CarDto("BMW", "X5", 300, 2020));
+            strategy.sort(single, comparator);
+            assertEquals(1, single.size());
+        }
     }
 }
