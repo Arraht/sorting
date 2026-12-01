@@ -44,6 +44,6 @@ class HashMapAndFactoryEdgeCasesTest {
 
         assertTrue(factory.getAction("HELP").isPresent());
         assertTrue(factory.getAction("nonexistent").isEmpty());
-        assertEquals(7, factory.getAllActions().size());
+        assertEquals(9, factory.getAllActions().size());
     }
 }
