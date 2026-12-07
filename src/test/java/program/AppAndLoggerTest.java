@@ -4,7 +4,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import program.logger.Logger;
+import program.logger.*;
 import program.service.CarFileGenerator;
 
 import java.io.ByteArrayInputStream;
@@ -47,7 +47,7 @@ class AppAndLoggerTest {
 
         System.setIn(new ByteArrayInputStream(simulatedUserInput.getBytes(StandardCharsets.UTF_8)));
 
-        Logger logger = new Logger();
+        Logger logger = new FileLogger();
         CommandProcessor processor = new CommandProcessor(new CarFileGenerator(), tempDir.resolve("cars.json"));
         App app = new App(processor, logger);
 
@@ -63,7 +63,7 @@ class AppAndLoggerTest {
 
     @Test
     void testLoggerOutputsInfoAndError() {
-        Logger logger = new Logger();
+        Logger logger = new FileLogger();
         logger.info("Test info message");
         logger.error("Test error without exception", null);
         logger.error("Test error with exception", new RuntimeException("Boom"));

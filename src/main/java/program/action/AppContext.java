@@ -21,12 +21,12 @@ public class AppContext {
         return workFile;
     }
 
-    public void setWorkFile(Path workFile) {
-        this.workFile = workFile;
-    }
-
     public Action getActiveAction() {
         return activeAction;
+    }
+
+    public void setWorkFile(Path workFile) {
+        this.workFile = workFile;
     }
 
     public void setActiveAction(Action activeAction) {
