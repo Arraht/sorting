@@ -1,30 +1,17 @@
 package program.logger;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
-public class Logger {
-
-    // Уровни логирования для будущей реализации
-    public enum Level {
-        INFO, WARN, ERROR, DEBUG
+public interface Logger {
+    enum Level {
+        DEBUG, INFO, WARN, ERROR
     }
 
-    // INFO
-    public void info(String message) {
-        log(Level.INFO, message);
-    }
+    void info(String message);
+    void warn(String message);
+    void debug(String message);
+    void error(String message, Throwable e);
 
-    // ERROR
-    public void error(String message, Exception e) {
-        log(Level.ERROR, message);
-        if (e != null) {
-            e.printStackTrace();
-        }
-    }
-
-    private void log(Level level, String message) {
-        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-        System.out.println("[" + timestamp + "] [" + level + "] " + message);
+    // Удобный перегруженный метод, если исключения нет
+    default void error(String message) {
+        error(message, null);
     }
 }

@@ -1,4 +1,5 @@
 data/
+*.log
 *.iml
 .idea/
 .gradle

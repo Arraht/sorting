@@ -24,10 +24,15 @@ public class App {
 
         while (isRunning) {
             System.out.print("> ");
-            String input = scanner.nextLine();
+            if (!scanner.hasNextLine()) {
+                logger.warn("Input stream closed unexpectedly");
+                stop();
+                break;
+            }
 
+            String input = scanner.nextLine();
             if (!input.trim().isEmpty()) {
-                logger.info("user input: " + input.trim());
+                logger.debug("user input: " + input.trim());
             }
 
             String response = commandProcessor.process(input);
