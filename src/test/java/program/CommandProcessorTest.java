@@ -3,6 +3,7 @@ package program;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import program.logger.FileLogger;
 import program.service.CarFileGenerator;
 
 import java.nio.file.Path;
@@ -21,7 +22,7 @@ class CommandProcessorTest {
     @BeforeEach
     void setUp() {
         Path initialWorkFile = tempDir.resolve("user_cars.json");
-        processor = new CommandProcessor(new CarFileGenerator(), initialWorkFile);
+        processor = new CommandProcessor(new CarFileGenerator(), initialWorkFile, new FileLogger());
     }
 
     @Test
