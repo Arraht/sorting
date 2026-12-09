@@ -42,7 +42,8 @@ public class SortAction implements Action {
         if (args.length == 0 && !waitingForFields) {
             waitingForFields = true;
             context.setActiveAction(this);
-            return "Введите поля для сортировки (brand, model, power, year), при желании алгоритм и флаг --even (например: brand year или selection power --even):";
+            return "Введите поля для сортировки (brand, model, power, year)," +
+                    " при желании алгоритм и флаг --even (например: brand year или selection power --even):";
         }
 
         // Сбрасываем активное состояние
@@ -101,13 +102,12 @@ public class SortAction implements Action {
                     "Пример: sort brand power year";
         }
 
-        // Обработка режима сортировки только чётных значений (Доп. задание 1)
         if (evenOnly) {
             if (fields.size() != 1) {
                 return "Ошибка: режим --even поддерживает сортировку только по одному числовому полю (power или year).";
             }
 
-            String field = fields.get(0);
+            String field = fields.getFirst();
             ToIntFunction<CarDto> extractor = switch (field) {
                 case "power", "horsepower" -> CarDto::getHorsePower;
                 case "year" -> CarDto::getYear;
