@@ -42,28 +42,3 @@ public class ActionFactory {
         return list;
     }
 }
-
-//public class ActionFactory {
-//    // LinkedHashMap сохраняет порядок добавления команд для красивого вывода в help
-//    private final Map<String, Action> actions = new LinkedHashMap<>();
-//
-//    public ActionFactory() {
-//        register("help", new HelpAction(this));
-//        register("file", new FileAction());
-//        register("fill", new FillAction());
-//        register("sort", new SortAction());
-//        register("exit", new ExitAction());
-//    }
-//
-//    private void register(String name, Action action) {
-//        actions.put(name.toLowerCase(), action);
-//    }
-//
-//    public Optional<Action> getAction(String commandName) {
-//        return Optional.ofNullable(actions.get(commandName.toLowerCase()));
-//    }
-//
-//    public Collection<Action> getAllActions() {
-//        return actions.values();
-//    }
-//}
